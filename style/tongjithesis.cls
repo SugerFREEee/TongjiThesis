@@ -1437,51 +1437,71 @@
 \newcommand{\firstdiscipline}[1]{\def\tongjifirstdiscipline{#1}}
 \newcommand{\seconddiscipline}[1]{\def\tongjiseconddiscipline{#1}}
 \newcommand{\researchfield}[1]{\def\tongjiresearchfield{#1}}
+\newcommand{\subadvisor}[1]{\def\tongjisubadvisor{#1}}
+\newcommand{\jointunit}[1]{\def\tongjijointunit{#1}}
 \newcommand{\coverdatecn}[1]{\def\tongjicoverdatecn{#1}}
 \def\tongjidegreetype{学术学位}
 \def\tongjidisciplinecat{工学}
 \def\tongjifirstdiscipline{计算机科学与技术}
 \def\tongjiseconddiscipline{计算机科学与技术}
 \def\tongjiresearchfield{分布式系统与网络}
+\def\tongjisubadvisor{}
+\def\tongjijointunit{}
 \def\tongjicoverdatecn{二〇二七年三月}
+
+% 封面单行信息辅助宏：避免 tabular 被 \AtBeginEnvironment{tabular}{\tjfonttable} 缩小为五号字
+\newcommand{\tj@coverrow}[2]{%
+  \noindent\makebox[4em][s]{#1}：#2\par\vspace{0.58em}%
+}
+\newcommand{\tj@coverrowwide}[2]{%
+  \noindent #1：#2\par\vspace{0.58em}%
+}
 
 % 设置同济大学研究生学位论文官方中文封面 (2025.10 研究生院规范)
 \newcommand{\MakeCover}{
   \begin{titlepage}
     \pagestyle{empty}
     \begin{center}
-      \vspace*{0.5cm}
+      \vspace*{0.2cm}
       \includegraphics[width=10.0cm]{figures/tongji_grad_logo.jpeg}\par
-      \vspace{0.6cm}
-      {\lishu\bfseries\zihao{2} 硕士学位论文\par}
-      \vspace{0.25cm}
-      {\lishu\bfseries\zihao{3} （\tongjidegreetype）\par}
-      \vspace{1.5cm}
-      {\heiti\bfseries\zihao{2}\linespread{1.2}\selectfont \tongjithesistitle \par}
+      \vspace{0.55cm}
+      {\lishu\bfseries\zihao{2}\linespread{1.0}\selectfont 硕士学位论文\par}
+      \vspace{0.3cm}
+      {\lishu\bfseries\zihao{3}\linespread{1.0}\selectfont （\tongjidegreetype）\par}
+      \vspace{1.2cm}
+      {\heiti\bfseries\zihao{2}\linespread{1.25}\selectfont \tongjithesistitle \par}
       \ifx\tongjithesissubtitle\empty\else
         \vspace{0.3cm}
         {\heiti\bfseries\zihao{3} \tongjithesissubtitle \par}
       \fi
       \vfill
       \begin{flushleft}
-        \hspace*{2.2cm}
+        \hspace*{4.5em}% 仿宋三号，缩进约 4.5 字符（严格对齐官方写作示例）
         \begin{minipage}{11.5cm}
-          \fangsong\zihao{3}\linespread{1.45}\selectfont
-          \begin{tabular}{@{}l@{\,}l@{}}
-            姓\hspace{2em}名： & \tongjiauthor \\
-            学\hspace{2em}号： & \tongjiauthornumber \\
-            学\hspace{2em}院： & \tongjischool \\
-            学科门类： & \tongjidisciplinecat \\
-            一级学科： & \tongjifirstdiscipline \\
-            二级学科： & \tongjiseconddiscipline \\
-            研究方向： & \tongjiresearchfield \\
-            指导教师： & \tongjithesisadvisor \\
-          \end{tabular}
+          \fangsong\zihao{3}\linespread{1.2}\selectfont
+          \tj@coverrow{姓\ 名}{\tongjiauthor}%
+          \tj@coverrow{学\ 号}{\tongjiauthornumber}%
+          \tj@coverrow{学\ 院}{\tongjischool}%
+          \tj@coverrow{学科门类}{\tongjidisciplinecat}%
+          \ifthenelse{\equal{\tongjidegreetype}{专业学位}\OR\equal{\tongjidegreetype}{同等学力专业型}}{%
+            \tj@coverrowwide{专业学位类别}{\tongjifirstdiscipline}%
+            \tj@coverrow{专业领域}{\tongjiseconddiscipline}%
+            \tj@coverrow{研究方向}{\tongjiresearchfield}%
+            \tj@coverrow{指导教师}{\tongjithesisadvisor}%
+            \tj@coverrow{行业导师}{\tongjisubadvisor}%
+            \tj@coverrowwide{联合培养单位}{\tongjijointunit}%
+          }{%
+            \tj@coverrow{一级学科}{\tongjifirstdiscipline}%
+            \tj@coverrow{二级学科}{\tongjiseconddiscipline}%
+            \tj@coverrow{研究方向}{\tongjiresearchfield}%
+            \tj@coverrow{指导教师}{\tongjithesisadvisor}%
+            \tj@coverrowwide{联合培养单位}{\tongjijointunit}%
+          }%
         \end{minipage}
       \end{flushleft}
       \vfill
-      {\songti\zihao{3} \tongjicoverdatecn \par}
-      \vspace*{0.5cm}
+      {\songti\zihao{3}\linespread{1.0}\selectfont \tongjicoverdatecn \par}
+      \vspace*{0.3cm}
     \end{center}
   \end{titlepage}
 }

@@ -13,8 +13,8 @@
 \setCJKfamilyfont{zhsong}{SimSun}   [ BoldFont = SimHei, ItalicFont = KaiTi ]
 \setCJKfamilyfont{zhhei}{SimHei}    [ AutoFakeBold = 3 ]
 \setCJKfamilyfont{zhkai}{KaiTi}
-\setCJKfamilyfont{zhfs}{FangSong}
-\setCJKfamilyfont{zhli}{LiSu}
+\setCJKfamilyfont{zhfs}{FangSong} [ AutoFakeBold = 3 ]
+\setCJKfamilyfont{zhli}{LiSu}     [ AutoFakeBold = 3.5 ]
 \setCJKfamilyfont{zhyou}{YouYuan}
 \setCJKfamilyfont{zhyahei}{Microsoft~YaHei} [ BoldFont = *~Bold ]
 

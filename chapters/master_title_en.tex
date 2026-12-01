@@ -1,36 +1,38 @@
 % ============================================================
 % 同济大学硕士学位论文 英文封面 (遵循研究生院 2025.10 官方规范)
+% 避免使用 tabular 以防止被 \AtBeginEnvironment{tabular}{\tjfonttable} 缩小为五号字
 % ============================================================
 \begin{titlepage}
   \pagestyle{empty}
   \begin{center}
-    \vspace*{0.5cm}
+    \vspace*{0.2cm}
     \includegraphics[width=10.0cm]{figures/tongji_grad_logo.jpeg}\par
-    \vspace{0.6cm}
+    \vspace{0.55cm}
     {\zihao{4}\linespread{1.2}\selectfont
     A thesis submitted to Tongji University in partial fulfillment of the requirements for the degree of Master of Engineering\par}
-    \vspace{1.8cm}
-    {\sffamily\bfseries\zihao{-2}\linespread{1.2}\selectfont
+    \vspace{1.4cm}
+    {\sffamily\bfseries\zihao{-2}\linespread{1.25}\selectfont
     \tongjithesistitleeng\par}
     \vfill
     \begin{flushleft}
-      \hspace*{1.5cm}
-      \begin{minipage}{13.0cm}
-        \zihao{3}\linespread{1.45}\selectfont
-        \begin{tabular}{@{}l@{\ }l@{}}
-          Candidate: & San Zhang \\
-          Student Number: & \tongjiauthornumber \\
-          School/Department: & School of Computer Science and Technology \\
-          Categories: & Engineering \\
-          First-level Discipline: & Computer Science and Technology \\
-          Second-level Discipline: & Computer Science and Technology \\
-          Research Fields: & Distributed Systems and Networking \\
-          Supervisor: & Prof. Si Li \\
-        \end{tabular}
+      \hspace*{1.0cm}%
+      \begin{minipage}{13.6cm}
+        \raggedright
+        \zihao{3}\linespread{1.3}\selectfont
+        \noindent Candidate: San Zhang\par\vspace{0.45em}
+        \noindent Student Number: \tongjiauthornumber\par\vspace{0.45em}
+        \noindent School/Department: School of Computer Science and Technology\par\vspace{0.45em}
+        \noindent Categories: Engineering\par\vspace{0.45em}
+        \noindent First-level Discipline: Computer Science and Technology\par\vspace{0.45em}
+        \noindent Second-level Discipline: Computer Science and Technology\par\vspace{0.45em}
+        \noindent Research Fields: Distributed Systems and Networking\par\vspace{0.45em}
+        \noindent Supervisor: Prof. Si Li\par\vspace{0.45em}
+        \noindent Associate Supervisor: \tongjisubadvisor\par\vspace{0.45em}
+        \noindent Joint Training Institution: \tongjijointunit\par
       \end{minipage}
     \end{flushleft}
     \vfill
-    {\zihao{3} March 2027\par}
-    \vspace*{0.5cm}
+    {\zihao{3}\linespread{1.0}\selectfont March 2027\par}
+    \vspace*{0.3cm}
   \end{center}
 \end{titlepage}
