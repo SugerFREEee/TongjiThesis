@@ -1,37 +1,98 @@
 \documentclass[
   doctype=thesis,
   oneside,
-  degree=bachelor,
+  degree=master,
   field=science,
-  language=chinese,
-  bibstyle=auto,
   algo=algpseudocode,
   minted=false,
   biblatex=true,
-  fontset=auto,
-  times=false,
+  fontset=windows,
+  times=true,
   fullwidthstop=circle,
-  blind=false,
-  pdfa=false,
 ]{tongjithesis}
 
+% 设置无衬线英文字体为 Arial（用于英文摘要 ABSTRACT 标题及英文封面题目，匹配官方 Word 规范）
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{}
+
+% 覆盖默认封面标题与页眉文字，使其完全符合同济大学硕士学位论文标准
+\renewcommand{\tjcovertext}{硕士学位论文}
+\renewcommand{\tjheadertext}{硕士学位论文}
+
+% 引入常用宏包支持跨页长表格、子图、高级数学符号与浮动体控制
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{amsmath,amssymb}
+\usepackage{placeins}
+
+% ------------------------------------------------------------
+% 算法环境伪代码规范化宏定义 (兼容 algorithmicx / algpseudocode)
+% ------------------------------------------------------------
+\renewcommand{\algorithmicrequire}{\textbf{输入:}}
+\renewcommand{\algorithmicensure}{\textbf{输出:}}
+\algnewcommand\REQUIRE{\item[\algorithmicrequire]}
+\algnewcommand\ENSURE{\item[\algorithmicensure]}
+\algnewcommand\STATE{\State}
+\algnewcommand\IF{\If}
+\algnewcommand\ELSE{\Else}
+\algnewcommand\ELSIF{\ElsIf}
+\algnewcommand\ENDIF{\EndIf}
+\algnewcommand\WHILE{\While}
+\algnewcommand\ENDWHILE{\EndWhile}
+\algnewcommand\FOR{\For}
+\algnewcommand\ENDFOR{\EndFor}
+\algnewcommand\RETURN{\State \textbf{return} }
+\algnewcommand\COMMENT[1]{\Statex \hfill\(\triangleright\) #1}
+\algnewcommand\TRUE{\textbf{true}}
+\algnewcommand\FALSE{\textbf{false}}
+\algnewcommand\AND{\textbf{and} }
+\algnewcommand\OR{\textbf{or} }
+\algnewcommand\TO{\textbf{to} }
+\algnewcommand\DOWNTO{\textbf{downto} }
+
+% 覆盖 algorithm 环境：吸收可选参数 [htbp]，并通过 minipage 防止跨页断头
+\renewenvironment{algorithm}[1][\relax]{%
+  \vskip\baselineskip
+  \noindent
+  \begin{minipage}{\linewidth}
+  \refstepcounter{algorithm}%
+  \hrule height.8pt depth0pt \kern2pt
+  \renewcommand{\caption}[2][\relax]{%
+    {\raggedright\textbf{算法~\thealgorithm} ##2\par}%
+    \ifx\relax##1\relax
+      \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##2}%
+    \else
+      \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##1}%
+    \fi
+    \kern2pt\hrule\kern2pt
+  }%
+}{%
+  \kern2pt\hrule\relax
+  \end{minipage}
+  \vskip\baselineskip
+}
+
+% 指定参考文献资源库（模板默认示例库）
 \tjbibresource{bib/note.bib}
 
 \begin{document}
 
 \input{chapters/metadata}
+% 1. 同济大学研究生学位论文官方中文封面
 \MakeCover
-\cleardoublepage
-\MakeInfoPage
-\cleardoublepage
+% 2. 同济大学研究生学位论文官方英文封面
+\input{chapters/master_title_en}
 
 \frontmatter
 \input{chapters/00_abstract}
 
 \clearpage
 \tableofcontents
-% \listoffigures   % 插图清单（根据需要取消注释）
-% \listoftables    % 表格清单（根据需要取消注释）
+\clearpage
+\listoffigures   % 插图清单（按需保留或注释）
+\clearpage
+\listoftables    % 表格清单（按需保留或注释）
 \cleardoublepage
 
 \mainmatter
@@ -44,10 +105,9 @@
 
 \makereferences
 
-\appendix
-\input{chapters/appendix}
-
 \backmatter
-\tjblind{\input{chapters/ack}}{}  % 盲审版本（blind=true）不含谢辞
+\input{chapters/ack}
+\input{chapters/publications}
+\input{chapters/master_declaration}
 
 \end{document}

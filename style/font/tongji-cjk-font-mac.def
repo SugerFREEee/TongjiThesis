@@ -4,7 +4,7 @@
 %% Copyright (C) TJ-CSCCG
 %% This work may be distributed under the LPPL 1.3c or later.
 %%
-\ProvidesFile{tongji-cjk-font-mac.def}[v1.8.0 macOS CJK fonts definition (TongjiThesis)] %x-release-please-version
+\ProvidesFile{tongji-cjk-font-mac.def}[v1.5.1 macOS CJK fonts definition (TongjiThesis)] %x-release-please-version
 \setCJKmainfont{Songti SC}
   [
     UprightFont    = * Light,
@@ -12,14 +12,18 @@
     ItalicFont     = Kaiti SC Regular,
     BoldItalicFont = Kaiti SC Bold
   ]
-% 黑体-简没有粗体，以描边模拟加粗（\tj@cjkload 先展开描边宽度）。
-\tj@cjkload\setCJKsansfont{Heiti SC}{UprightFont=* Medium,AutoFakeBold=\tj@fakebold}
+\setCJKsansfont{Heiti SC}
+  [
+    UprightFont  = * Medium,
+    AutoFakeBold = 3
+  ]
 \setCJKmonofont{STFangsong}
 
 \setCJKfamilyfont{zhsong}{Songti SC}
   [ UprightFont = * Light, BoldFont = * Bold,
     ItalicFont = Kaiti SC Regular, BoldItalicFont = Kaiti SC Bold ]
-\tj@cjkload{\setCJKfamilyfont{zhhei}}{Heiti SC}{UprightFont=* Medium,AutoFakeBold=\tj@fakebold}
+\setCJKfamilyfont{zhhei}{Heiti SC}
+  [ UprightFont = * Medium, AutoFakeBold = 3 ]
 \setCJKfamilyfont{zhkai}{Kaiti SC}
   [ UprightFont = * Regular, BoldFont = * Bold ]
 \setCJKfamilyfont{zhfs}{STFangsong}

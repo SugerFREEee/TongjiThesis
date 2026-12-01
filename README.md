@@ -15,7 +15,14 @@
   中文 | <a href="README-EN.md">English</a>
 </p>
 
-同济大学本科毕业设计（论文）与硕士、博士学位论文 LaTeX 模板。
+同济大学研究生（硕士/博士）学位论文 LaTeX 模板（基于 [TJ-CSCCG/TongjiThesis](https://github.com/TJ-CSCCG/TongjiThesis) 深度适配，严格对齐**《同济大学研究生学位论文写作参考指南（研究生院，2025年10月）》**及学院官方 Word 模板规范）。
+
+> [!IMPORTANT]
+> **研究生院官方规范适配说明（2025.10 版）**：
+> - **页面边距与装订线**：上、下 `2.54cm`，左、右对称 `3.17cm`，页眉 `2.0cm`、页脚 `1.5cm`，装订线 `0cm`（已移除本科模板左侧“装订线”虚线）。
+> - **页眉页脚**：页眉为宋体五号居中显示当前章名（如 `第1章 绪论`、`摘要`、`Abstract`、`目录`、`参考文献`）+ 单细横线，无校标图片；页脚为宋体五号居中纯数字页码（前置罗马数字，正文阿拉伯数字）。
+> - **字体与行间距**：启用 Windows 原生宋体/黑体/仿宋/隶书/Times New Roman/Arial；正文小四号固定行距 `20bp`；章标题三号黑体加粗居中（段前 24 磅、段后 18 磅）；一级节标题小三号黑体（段前 24 磅、段后 6 磅）；二级节标题四号黑体左对齐（段前 12 磅、段后 6 磅）；致谢采用仿宋小四号；参考文献与个人成果采用宋体五号、16 磅行距。
+> - **研究生官方封面与末页声明**：提供标准 1907 校标 + 隶书硕士学位论文封面（[tongjithesis.cls](style/tongjithesis.cls)）、英文封面（[chapters/master_title_en.tex](chapters/master_title_en.tex)）、个人简历与成果页（[chapters/publications.tex](chapters/publications.tex)）以及置于全书最末页的原创性声明与版权授权书（[chapters/master_declaration.tex](chapters/master_declaration.tex)）。
 
 > [!NOTE]
 > 完整样例 PDF 可在 [Release 页](https://github.com/TJ-CSCCG/TongjiThesis/releases) 下载，或在安装了 TeX Live 的电脑上运行 `texdoc tongjithesis` 打开。各选项的详细用法见编译后的模板使用指南（第 1 章）。
